@@ -1,0 +1,29 @@
+# Dependencies (library: no lock file, CI resolves per matrix entry)
+/vendor
+/composer.lock
+
+# Tests / tooling caches
+/.phpunit.cache
+.phpunit.result.cache
+/build
+/coverage
+.php-cs-fixer.cache
+
+# Local overrides of the dist configs
+/phpunit.xml
+/phpstan.neon
+/testbench.local.yaml
+
+# Environment
+.env
+.env.*
+
+# IDE / OS
+/.idea
+/.vscode
+/.fleet
+/.zed
+/.nova
+.phpactor.json
+.DS_Store
+Thumbs.db

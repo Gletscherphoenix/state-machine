@@ -1,0 +1,41 @@
+laravel: '@testbench'
+
+providers:
+  - Gletscherphoenix\StateMachine\StateMachineServiceProvider
+  - Workbench\App\Providers\WorkbenchServiceProvider
+
+migrations:
+  - workbench/database/migrations
+
+seeders:
+  - Workbench\Database\Seeders\DatabaseSeeder
+
+env:
+  - APP_NAME="State Machine Workbench"
+  # Not a secret: a dummy key for the local workbench only. testbench.yaml is export-ignored and
+  # never ships with the package.
+  - APP_KEY="base64:KyZvKrOEKaqAU5ey/fqwfrq6/ER/ckqx6qJmQfjJ/rA="
+  - APP_DEBUG=true
+  - DB_CONNECTION=sqlite
+  - SESSION_DRIVER=file
+  - CACHE_STORE=file
+  - QUEUE_CONNECTION=sync
+
+workbench:
+  start: '/'
+  install: true
+  health: false
+  discovers:
+    web: true
+    api: false
+    commands: false
+    components: false
+    views: true
+  build:
+    - create-sqlite-db
+    - db-wipe
+    - migrate-fresh:
+        --seed: true
+        --seeder: Workbench\Database\Seeders\DatabaseSeeder
+  assets: []
+  sync: []

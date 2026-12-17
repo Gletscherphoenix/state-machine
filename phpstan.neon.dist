@@ -1,0 +1,13 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - vendor/pestphp/pest/extension.neon
+
+parameters:
+    paths:
+        - src/
+        - tests/
+        - workbench/app/
+        - workbench/database/
+
+    # Level 10 is the highest level
+    level: 10
